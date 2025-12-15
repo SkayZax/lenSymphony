@@ -14,6 +14,13 @@
 
 ---
 
+## Utilisation de l'IA
+
+L’IA a été utilisée comme assistant technique pour accélérer le développement de **LenSymphony-Web**, notamment pour générer des migrations et modèles Laravel, proposer des exemples de design Blade et aider à résoudre des bugs.
+
+
+---
+
 ## Tableau des tâches
 
 | Membre du groupe | Tâches réalisées                                                                   | Tickets réalisés | OK ? |
