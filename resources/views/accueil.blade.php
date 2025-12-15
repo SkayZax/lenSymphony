@@ -51,12 +51,13 @@
             @foreach($arrangements as $arrangement)
                 <x-arrangement-card :arrangement="[
                     'nom' => $arrangement->title,
-                    'arranger' => $arrangement->user->username,
-                    'likes_count' => $arrangement->popularity,
-                    'dislikes_count' => 0,
-                    'comments_count' => $arrangement->comments->count() ?? 0,
-                    'note_moyenne' => $arrangement->note_moyenne ?? 0,
-                    'fichier_audio' => !empty($arrangement->file_audio)
+                    'partition' => $arrangement->partition?->title ?? 'Partition inconnue',
+                    'arranger' => $arrangement->user?->username ?? 'Anonyme',
+                    'likes_count' => $arrangement->votes()->where('value', 1)->count(),
+                    'dislikes_count' => $arrangement->votes()->where('value', -1)->count(),
+                    'comments_count' => $arrangement->comments()->count(),
+                    'note_moyenne' => $arrangement->votes()->avg('note') ?? 0,
+                    'fichier_audio' => $arrangement->file_audio ? true : false
                 ]" />
             @endforeach
         </div>

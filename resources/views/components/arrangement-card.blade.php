@@ -1,6 +1,7 @@
 @props([
     'arrangement' => [
         'nom' => 'Arrangement inconnu',
+        'partition' => 'Partition inconnue',
         'arranger' => 'Anonyme',
         'likes_count' => 0,
         'dislikes_count' => 0,
@@ -21,7 +22,9 @@
 
         <div class="flex-1 min-w-0">
             <h4 class="text-lg font-bold text-white truncate">{{ $arrangement['nom'] }}</h4>
-            <p class="text-sm text-gray-400">Par {{ $arrangement['arranger'] }}</p>
+            <p class="text-sm text-gray-400">
+                Par {{ $arrangement['arranger'] }} — Partition : {{ $arrangement['partition'] }}
+            </p>
         </div>
     </div>
 
@@ -42,25 +45,23 @@
         @endif
     </div>
 
-
-        <div class="flex gap-2">
-            @auth
-                <a href="#" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-center py-2 rounded-lg text-sm font-semibold transition">
-                    Voir
-                </a>
-                @if($arrangement['fichier_audio'])
-                    <button class="flex-1 border border-indigo-500 text-indigo-400 hover:bg-gray-700 py-2 rounded-lg text-sm font-semibold transition">
-                        Écouter
-                    </button>
-                @endif
-            @else
-                <a href="/login" class="flex-1 text-center bg-gray-700 text-gray-300 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">
-                    <img
-                        class="fit-picture"
-                        src="../marque_page_icon_blanc.svg"
-                        alt=""/>Ajouter à ma liste
-                </a>
-            @endauth
-        </div>
-
+    <div class="flex gap-2">
+        @auth
+            <a href="#" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-center py-2 rounded-lg text-sm font-semibold transition">
+                Voir
+            </a>
+            @if($arrangement['fichier_audio'])
+                <button class="flex-1 border border-indigo-500 text-indigo-400 hover:bg-gray-700 py-2 rounded-lg text-sm font-semibold transition">
+                    Écouter
+                </button>
+            @endif
+        @else
+            <a href="/login" class="flex-1 text-center bg-gray-700 text-gray-300 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">
+                <img
+                    class="fit-picture"
+                    src="../marque_page_icon_blanc.svg"
+                    alt=""/>Ajouter à ma liste
+            </a>
+        @endauth
+    </div>
 </div>
