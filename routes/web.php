@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Models\Arrangement;
 use App\Models\Partition;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController; // << AJOUTER CETTE LIGNE
 
 Route::get('/', function () {
     $partitions = Partition::orderByDesc('popularity')->take(6)->get();
@@ -27,7 +28,11 @@ Route::get('/partitions',function(){
 
 
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile'); // << MIS À JOUR
+
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update'); // << MIS À JOUR
 });
 
 

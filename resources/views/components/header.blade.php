@@ -39,14 +39,14 @@
                     <li><a href="/register" class="px-5 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition shadow-md">S'inscrire</a></li>
                 @else
                     <img src="{{ asset('storage/' . (Auth::user()->avatar ?? 'avatars/default_1.png')) }}" alt="Avatar" class="w-12 h-12 rounded-full">
-                    <li><a href="/profile" class="font-medium text-gray-300 hover:text-white">Mon Profil</a></li>
+                    <li><a href="{{ route('profile') }}" class="font-medium text-gray-300 hover:text-white">Mon Profil</a></li>
 
                     @if(true)
                         <li><a href="/partitions/create" class="px-4 py-2 rounded-lg border border-indigo-500 text-indigo-400 text-sm font-semibold hover:bg-gray-800 transition">Nouvelle Partition</a></li>
                     @endif
 
                     <li>
-                        <form action="/logout" method="POST" class="inline">
+                        <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
                             <button type="submit" class="px-4 py-2 rounded-lg border border-red-500 text-red-400 text-sm font-semibold hover:bg-gray-800 transition">
                                 Déconnexion
