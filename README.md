@@ -1,5 +1,5 @@
 # LenSymphony-Web
 
 # Cossart Hugo
-# Mathis Poirier
+# Poirier Mathis
 # Davi Loick
