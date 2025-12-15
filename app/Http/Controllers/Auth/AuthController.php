@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -121,6 +122,45 @@ class AuthController extends Controller
 
         return $status === Password::RESET_LINK_SENT
             ? back()->with('status', 'Lien de réinitialisation envoyé !')->with('status_type', 'success')
-            : back()->with('status', 'Impossible d’envoyer le lien')->with('status_type', 'error');
+            : back()->with('status', 'Impossible d’envoyer le lien, le compte n\'existe pas')->with('status_type', 'error');
+    }
+
+    /* ======================
+    RESET PASSWORD FORM
+    ====================== */
+
+    public function showResetForm($token, Request $request)
+    {
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => $request->email
+        ]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token'    => ['required'],
+            'email'    => ['required','email'],
+            'password' => ['required','confirmed','min:8'],
+        ]);
+
+        $reset = DB::table('password_resets')->where('email', $request->email)->where('token', $request->token)->first();
+
+        if (!$reset) {
+            return back()->with('status', 'Token invalide ou expiré')->with('status_type','error');
+        }
+
+        $user = User::where('email', $request->email)->first();
+        if (!$user) {
+            return back()->with('status', 'Utilisateur non trouvé')->with('status_type','error');
+        }
+
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        DB::table('password_resets')->where('email', $request->email)->delete();
+
+        return redirect('/login')->with('status','Mot de passe réinitialisé !')->with('status_type','success');
     }
 }
