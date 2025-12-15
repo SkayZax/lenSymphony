@@ -14,21 +14,10 @@
         </div>
 
         <div class="bg-gray-800 py-8 px-4 shadow-lg sm:rounded-xl sm:px-10 border border-gray-700">
-            <form action="/reset-password" method="POST" class="space-y-6">
+            <form action="{{ route('password.update') }}" method="POST" class="space-y-6">
                 @csrf
 
-
-                <input type="hidden" name="token" value="{{ request()->route('token') }}">
-
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-300">
-                        Adresse email
-                    </label>
-                    <div class="mt-1">
-                        <input id="email" name="email" type="email" value="{{ request()->email }}" readonly
-                               class="appearance-none block w-full px-3 py-2 border border-gray-700 rounded-lg shadow-sm bg-gray-900 text-gray-500 cursor-not-allowed focus:outline-none sm:text-sm">
-                    </div>
-                </div>
+                <input type="hidden" name="token" value="{{ $token }}">
 
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-300">

@@ -55,14 +55,26 @@ class AuthController extends Controller
     {
         try {
             // Validation
+            $messages = [
+                'password.required'  => 'Le mot de passe est obligatoire.',
+                'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
+                'password.min'       => 'Le mot de passe doit contenir au moins 8 caractères.',
+                'password.regex'     => 'Le mot de passe doit contenir au moins une majuscule, une minuscule et un chiffre.',
+            ];
+
             $validated = $request->validate([
                 'username' => ['required', 'string', 'max:255', 'unique:users,username'],
                 'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-                'password' => ['required', 'confirmed', 'min:8'],
-            ]);
+                'password' => [
+                    'required',
+                    'confirmed',
+                    'min:8',
+                    'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
+                ],
+            ], $messages);
         } catch (\Illuminate\Validation\ValidationException $e) {
             // On prend toutes les erreurs et on les concatène
-            $errors = implode('<br>', array_map(fn($v) => $v[0], $e->errors()));
+            $errors = implode(' ', array_map(fn($v) => $v[0], $e->errors()));
 
             return back()
                 ->with('status', $errors)
@@ -129,38 +141,52 @@ class AuthController extends Controller
     RESET PASSWORD FORM
     ====================== */
 
-    public function showResetForm($token, Request $request)
+    public function showResetForm($token)
     {
-        return view('auth.reset-password', [
-            'token' => $token,
-            'email' => $request->email
-        ]);
+        return view('auth.reset-password', ['token' => $token]);
     }
 
     public function resetPassword(Request $request)
     {
         $request->validate([
-            'token'    => ['required'],
-            'email'    => ['required','email'],
-            'password' => ['required','confirmed','min:8'],
+            'token' => 'required',
+            'password' => 'required|confirmed|min:8',
         ]);
 
-        $reset = DB::table('password_resets')->where('email', $request->email)->where('token', $request->token)->first();
+        // On récupère tous les tokens
+        $resets = DB::table('password_resets')->get();
 
-        if (!$reset) {
-            return back()->with('status', 'Token invalide ou expiré')->with('status_type','error');
+        // Cherche le token valide (hashé)
+        $reset = null;
+        foreach ($resets as $r) {
+            if (Hash::check($request->token, $r->token)) {
+                $reset = $r;
+                break;
+            }
         }
 
-        $user = User::where('email', $request->email)->first();
+        if (!$reset) {
+            return back()
+                ->with('status', 'Token invalide ou expiré.')
+                ->with('status_type', 'error');
+        }
+
+        $user = User::where('email', $reset->email)->first();
         if (!$user) {
-            return back()->with('status', 'Utilisateur non trouvé')->with('status_type','error');
+            return back()
+                ->with('status', 'Utilisateur non trouvé.')
+                ->with('status_type', 'error');
         }
 
         $user->password = Hash::make($request->password);
         $user->save();
 
-        DB::table('password_resets')->where('email', $request->email)->delete();
+        // Supprime le token
+        DB::table('password_resets')->where('email', $reset->email)->delete();
 
-        return redirect('/login')->with('status','Mot de passe réinitialisé !')->with('status_type','success');
+        return redirect()->route('login')
+            ->with('status', 'Mot de passe changé avec succès !')
+            ->with('status_type', 'success');
     }
+
 }
