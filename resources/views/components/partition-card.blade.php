@@ -46,7 +46,7 @@
                  {{ $partition['date'] ?? 'N/A' }}
             </span>
             <span class="flex items-center gap-1 bg-gray-700 px-2 py-1 rounded">
-                 {{ $partition['arrangements_count'] }} arr.
+                 {{ $partition['arrangements_count'] }} Arrangement(s)
             </span>
         </div>
 

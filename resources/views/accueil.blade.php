@@ -33,7 +33,7 @@
                     'compositeur' => $partition->composer,
                     'genre' => $partition->genre,
                     'date' => $partition->created_at->format('d M Y'),
-                    'arrangements_count' => $partition->arrangements_count ?? 0,
+                    'arrangements_count' => $partition->arrangements_count,
                     'is_recent' => $partition->created_at->diffInDays(now()) <= 7,
                     'gradient' => 'linear-gradient(135deg, #10b981 0%, #34d399 100%)'
                 ]" />

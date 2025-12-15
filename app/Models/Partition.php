@@ -20,6 +20,8 @@ class Partition extends Model
         'user_id',
     ];
 
+    protected $appends = ['arrangements_count'];
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -28,5 +30,10 @@ class Partition extends Model
     public function arrangements()
     {
         return $this->hasMany(Arrangement::class);
+    }
+
+    public function getArrangementsCountAttribute()
+    {
+        return $this->arrangements()->count();
     }
 }
