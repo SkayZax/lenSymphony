@@ -18,7 +18,6 @@
 
 | Membre du groupe | Tâches réalisées       | Tickets réalisés | OK ? |
 |------------------|------------------------|------------------|------|
-<<<<<<< Updated upstream
 | Hugo             | Dictionnaire BDD       | #2               |  ✅    |
 | Loick            | Design / Logo Recherche | -                |      |
 | Mathis           | MCD MLD BDD            | #1               |      |
