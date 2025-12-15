@@ -26,7 +26,7 @@
 
 ---
 
-## Diagramme UML MLD de la BDD
+## Diagramme UML MCD de la BDD
 ```plantuml
 ' Configuration de l'affichage
 skinparam classAttributeIconSize 0
