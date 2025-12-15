@@ -28,80 +28,89 @@
 skinparam classAttributeIconSize 0
 skinparam classBackgroundColor white
 skinparam classBorderColor black
+skinparam shadowing false
 
 ' --- Classes ---
 
 class User {
-- id : Integer
+- id : BigInt
 - username : String {50 chars max, unique}
 - email : String {50 chars max, unique}
 - password : String {hashed}
 - avatar : String {path, nullable}
-- role : String {enum: 'user', 'arranger', 'admin'}
+- role : Enum {user, arranger, admin}
 - email_verified_at : DateTime {nullable}
-- remember_token : String {nullable}
 - created_at : DateTime
 - updated_at : DateTime
   }
 
 class Partition {
-- id : Integer
-- title : String {5 min, 50 max}
-- composer : String {5 min, 50 max}
-- description : Text {500 chars max, nullable}
+- id : BigInt
+- title : String {50 max}
+- composer : String {50 max}
+- description : Text {nullable}
 - genre : String {20 chars max}
 - file_musicxml : String {path}
 - file_pdf : String {path, nullable}
+- popularity : Integer {default 0}
 - created_at : DateTime
 - updated_at : DateTime
   }
 
 class Arrangement {
-- id : Integer
-- title : String {5 min, 50 max}
-- description : Text {500 chars max, nullable}
+- id : BigInt
+- title : String {50 max}
+- description : Text {nullable}
 - file_audio : String {path, nullable}
+- popularity : Integer {default 0}
 - created_at : DateTime
 - updated_at : DateTime
   }
 
 class Instrument {
-- id : Integer
-- name : String
+- id : BigInt
+- name : String {50 max}
   }
 
 class Track {
-' Table de liaison / Entité faible pour gérer les pistes
-- id : Integer
-- track_name : String {nom de la piste dans le XML}
+' Correspond à arrangement_instrument
+- id : BigInt
+- track_name : String {Nom de la piste}
   }
 
 class Comment {
-- id : Integer
+- id : BigInt
 - title : String
-- content : Text {500 chars max}
-- rating : Integer {note}
+- content : Text
+- rating : Integer {0 to 5}
 - created_at : DateTime
 - updated_at : DateTime
   }
 
 class Vote {
-' Pour gérer les Likes et Dislikes
-- id : Integer
-- type : String {enum: 'like', 'dislike'}
+- id : BigInt
+- type : Enum {'like', 'dislike'}
 - created_at : DateTime
+  }
+
+class Contact {
+- id : BigInt
+- name : String
+- email : String
+- message : Text
+- sent_at : DateTime
   }
 
 ' --- Relations ---
 
-User "1" -- "*" Partition : Importe >
-User "1" -- "*" Arrangement : Crée >
+User "1" -- "*" Partition : Crée/Importe >
+User "1" -- "*" Arrangement : Arrange >
 Partition "1" *-- "*" Arrangement : Possède >
-Arrangement "1" *-- "*" Track : Comporte >
-Track "*" -- "1" Instrument : Utilise >
-User "1" -- "*" Comment : Poste >
+Arrangement "1" *-- "*" Track : Composé de >
+Track "*" -- "1" Instrument : Joué par >
+User "1" -- "*" Comment : Écrit >
 Arrangement "1" *-- "*" Comment : Reçoit >
 User "1" -- "*" Vote : Émet >
 Arrangement "1" *-- "*" Vote : Reçoit >
-
+@enduml
 ```
