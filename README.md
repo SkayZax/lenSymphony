@@ -53,7 +53,7 @@ L’IA a été utilisée comme assistant technique pour accélérer le développ
 
 
 ---
-Dictionnaire de donnée
+
 ##  Dictionnaire de données
 
 ###  Table `users`
