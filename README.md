@@ -118,3 +118,8 @@ User "1" -- "*" Vote : Émet >
 Arrangement "1" *-- "*" Vote : Reçoit >
 @enduml
 ```
+
+## Diagramme UML MLD de la BDD
+```plantuml
+
+```
