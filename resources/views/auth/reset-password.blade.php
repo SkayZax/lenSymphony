@@ -1,8 +1,4 @@
-@extends('layout.app')
-
-@section('title', 'Nouveau mot de passe')
-
-@section('content')
+<x-layout title="Nouveau mot de passe">
     <div class="max-w-md mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
             <h1 class="text-3xl font-extrabold text-white sm:text-4xl tracking-tight">
@@ -49,4 +45,4 @@
             </form>
         </div>
     </div>
-@endsection
+</x-layout>

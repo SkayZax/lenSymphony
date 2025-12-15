@@ -1,8 +1,4 @@
-@extends('layout.app')
-
-@section('title', 'Inscription')
-
-@section('content')
+<x-layout title="Inscription">
     <div class="max-w-md mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
             <h1 class="text-3xl font-extrabold text-white sm:text-4xl tracking-tight">
@@ -15,22 +11,23 @@
 
         <div class="bg-gray-800 py-8 px-4 shadow-lg sm:rounded-xl sm:px-10 border border-gray-700">
             @if ($errors->any())
-                <div style="background:red;color:white;padding:10px">
+                <div class="mb-4 bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded relative" role="alert">
                     @foreach ($errors->all() as $error)
-                        <div>{{ $error }}</div>
+                        <div class="block sm:inline">{{ $error }}</div>
                     @endforeach
                 </div>
             @endif
+
             <form action="{{ route('register') }}" enctype="multipart/form-data" method="POST" class="space-y-6">
                 @csrf
 
                 <div>
-                    <label for="name" class="block text-sm font-medium text-gray-300">
+                    <label for="username" class="block text-sm font-medium text-gray-300">
                         Nom d'utilisateur
                     </label>
                     <div class="mt-1">
                         <input id="username" name="username" type="text" required autofocus
-                               class="appearance-none block w-full px-3 py-2 border border-gray-600 rounded-lg shadow-sm bg-gray-700 text-white"
+                               class="appearance-none block w-full px-3 py-2 border border-gray-600 rounded-lg shadow-sm bg-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-200"
                                placeholder="Votre pseudo">
                     </div>
                 </div>
@@ -74,11 +71,12 @@
                     </label>
                     <div class="mt-1">
                         <input id="avatar" name="avatar" type="file" accept="image/png,image/jpeg"
-                            class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4
+                               class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4
                               file:rounded-lg file:border-0
                               file:text-sm file:font-semibold
                               file:bg-indigo-600 file:text-white
                               hover:file:bg-indigo-700
+                              cursor-pointer file:cursor-pointer
                         ">
                     </div>
                 </div>
@@ -110,4 +108,4 @@
             </div>
         </div>
     </div>
-@endsection
+</x-layout>
