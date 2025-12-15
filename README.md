@@ -121,5 +121,124 @@ Arrangement "1" *-- "*" Vote : Reçoit >
 
 ## Diagramme UML MLD de la BDD
 ```plantuml
+' Configuration de l'affichage pour ressembler à un schéma relationnel
+!theme plain
+hide circle
+skinparam linetype ortho
 
+' --- Entités (Tables) ---
+
+entity "users" as user {
+  *id : BIGINT <<PK>>
+  --
+  username : VARCHAR(50) <<Unique>>
+  email : VARCHAR(50) <<Unique>>
+  password : VARCHAR(255)
+  avatar : VARCHAR(255)
+  role : ENUM('user', 'arranger', 'admin')
+  email_verified_at : DATETIME
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "partitions" as partition {
+  *id : BIGINT <<PK>>
+  --
+  *user_id : BIGINT <<FK>>
+  title : VARCHAR(50)
+  composer : VARCHAR(50)
+  description : TEXT
+  genre : VARCHAR(20)
+  file_musicxml : VARCHAR(255)
+  file_pdf : VARCHAR(255)
+  popularity : INTEGER
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "arrangements" as arrangement {
+  *id : BIGINT <<PK>>
+  --
+  *partition_id : BIGINT <<FK>>
+  *user_id : BIGINT <<FK>>
+  title : VARCHAR(50)
+  description : TEXT
+  file_audio : VARCHAR(255)
+  popularity : INTEGER
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "instruments" as instrument {
+  *id : BIGINT <<PK>>
+  --
+  name : VARCHAR(50)
+}
+
+entity "tracks" as track {
+  *id : BIGINT <<PK>>
+  --
+  *arrangement_id : BIGINT <<FK>>
+  *instrument_id : BIGINT <<FK>>
+  track_name : VARCHAR(255)
+}
+
+entity "comments" as comment {
+  *id : BIGINT <<PK>>
+  --
+  *user_id : BIGINT <<FK>>
+  *arrangement_id : BIGINT <<FK>>
+  title : VARCHAR(255)
+  content : TEXT
+  rating : INTEGER
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "votes" as vote {
+  *id : BIGINT <<PK>>
+  --
+  *user_id : BIGINT <<FK>>
+  *arrangement_id : BIGINT <<FK>>
+  type : ENUM('like', 'dislike')
+  created_at : DATETIME
+}
+
+entity "contacts" as contact {
+  *id : BIGINT <<PK>>
+  --
+  name : VARCHAR(255)
+  email : VARCHAR(255)
+  message : TEXT
+  sent_at : DATETIME
+}
+
+' --- Relations (Clés étrangères) ---
+
+' Un user crée des partitions
+user ||..o{ partition : "1,n"
+
+' Un user crée des arrangements
+user ||..o{ arrangement : "1,n"
+
+' Une partition contient des arrangements
+partition ||..o{ arrangement : "1,n"
+
+' Un arrangement a des pistes (tracks)
+arrangement ||..o{ track : "1,n"
+
+' Une piste est liée à un instrument
+instrument ||..o{ track : "1,n"
+
+' Un user écrit des commentaires
+user ||..o{ comment : "0,n"
+
+' Un arrangement reçoit des commentaires
+arrangement ||..o{ comment : "0,n"
+
+' Un user donne des votes
+user ||..o{ vote : "0,n"
+
+' Un arrangement reçoit des votes
+arrangement ||..o{ vote : "0,n"
 ```
