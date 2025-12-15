@@ -16,7 +16,7 @@
                 <ul class="space-y-3 text-gray-300">
                     <li><a href="/" class="hover:text-indigo-400 transition">Accueil</a></li>
                     <li><a href="/partitions" class="hover:text-indigo-400 transition">Partitions</a></li>
-                    <li><a href="/about" class="hover:text-indigo-400 transition">À propos</a></li>
+                    <li><a href="/a_propos" class="hover:text-indigo-400 transition">À propos</a></li>
                     <li><a href="/contact" class="hover:text-indigo-400 transition">Contact</a></li>
                 </ul>
             </div>

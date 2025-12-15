@@ -3,7 +3,7 @@
 
         <li class="w-full md:w-auto">
             <form class="relative min-w-[350px]">
-                <label for="search" class="sr-only">Rechercher</label>
+                <label for="search" class="sr-only">Rechercher </label>
 
                 <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                     <svg class="w-4 h-4 text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -11,9 +11,10 @@
                     </svg>
                 </div>
 
+
                 <input type="search" id="search"
                        class="block w-full p-2.5 ps-9 bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 placeholder-gray-400 focus:outline-none focus:ring-1"
-                       placeholder="Rechercher..." required />
+                       placeholder="Rechercher une partition" required />
 
                 <button type="submit" class="absolute end-1.5 top-1/2 -translate-y-1/2 text-white bg-indigo-600 hover:bg-indigo-700 font-medium rounded text-xs px-3 py-1.5 focus:outline-none transition">
                     <svg class="w-4 h-4 text-white-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -25,7 +26,7 @@
         <li><a href="/" class="font-medium text-gray-300 hover:text-white transition ">Accueil</a></li>
         <li><a href="/partitions" class="font-medium text-gray-300 hover:text-white transition ">Partitions</a></li>
         <li><a href="/contact" class="font-medium text-gray-300 hover:text-white transition ">Contact</a></li>
-        <li><a href="/a_propos" class="font-medium text-gray-300 hover:text-white transition ">À propos
+        <li><a href="/a_propos"  class="font-medium text-gray-300 hover:text-white transition ">À propos
             </a></li>
 
     @guest
