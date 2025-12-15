@@ -27,12 +27,44 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <x-partition-card />
+
+            <x-partition-card :partition="[
+                'titre' => 'Nocturne en Si bémol',
+                'compositeur' => 'Frédéric Chopin',
+                'genre' => 'Romantique',
+                'date' => '12 Fév 2023',
+                'arrangements_count' => 8,
+                'is_recent' => true,
+                'gradient' => 'linear-gradient(135deg, #10b981 0%, #34d399 100%)'
+            ]" />
+
+            <x-partition-card :partition="[
+                'titre' => 'Le Carnaval des Animaux',
+                'compositeur' => 'Camille Saint-Saëns',
+                'genre' => 'Classique',
+                'date' => '05 Jan 2024',
+                'arrangements_count' => 12,
+                'is_trending' => true,
+                'gradient' => 'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)'
+            ]" />
         </div>
     </section>
 
     <section class="mb-12">
         <h2 class="text-3xl font-bold text-white mb-8 border-b border-gray-700 pb-4">Arrangements à la Une</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <x-arrangement-card />
+
+            <x-arrangement-card :arrangement="[
+                'nom' => 'Fantaisie en Sol Mineur',
+                'arranger' => 'Jean-Michel Jarre',
+                'likes_count' => 128,
+                'dislikes_count' => 2,
+                'comments_count' => 45,
+                'note_moyenne' => 4.8,
+                'fichier_audio' => true
+            ]" />
         </div>
     </section>
 @endsection
