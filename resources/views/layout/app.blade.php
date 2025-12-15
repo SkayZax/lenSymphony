@@ -21,6 +21,16 @@
     </div>
 </header>
 
+{{-- ALERT BOX --}}
+@if(session('status'))
+    <div class="max-w-3xl mx-auto mt-4 px-6 py-4 rounded-lg shadow-lg
+        {{ session('status_type') === 'success' ? 'bg-green-600 text-white' : '' }}
+        {{ session('status_type') === 'error' ? 'bg-red-600 text-white' : '' }}
+        {{ session('status_type') === 'warning' ? 'bg-yellow-400 text-black' : '' }}">
+        {{ session('status') }}
+    </div>
+@endif
+
 <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     @yield('content')
 </main>

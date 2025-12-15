@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Models\Arrangement;
 use App\Models\Partition;
 use Illuminate\Support\Facades\Route;
@@ -24,14 +25,8 @@ Route::get('/partitions',function(){
 });
 
 
-Route::get('/register',function(){
-    return view ('auth.register');
-});
-
-Route::get('/login',function(){
-    return view ('auth.login');
-});
-
-Route::get('/forgot-password',function(){
-    return view ('auth.forgot-password');
-});
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('/forgot-password', [LoginController::class, 'showForgotForm'])->name('password.request');
+Route::post('/forgot-password', [LoginController::class, 'sendResetLink'])->name('password.email');
