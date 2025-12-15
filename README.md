@@ -35,8 +35,8 @@ L’IA a été utilisée comme assistant technique pour accélérer le développ
 | Hugo             | Installation Fortify + Config                                                      | #6               |      |
 |                  | Création d’un composant modèle Blade pour l’authentification et des vues associées | #7               |      |
 |                  | La page profil utilisateur                                                         | #8               |      |
-|                  | Gestion des rôles utilisateurs et des permissions                                  | #9               |      |
-|                  | Adaptation des vues                                                                | #10              |      |
+| Hugo             | Gestion des rôles utilisateurs et des permissions                                  | #9               |      |
+| Mathis           | Adaptation des vues                                                                | #10              |      |
 |                  |                                                                                    |                  |      |
 
 
