@@ -22,49 +22,43 @@
 
     <section class="mb-20">
         <div class="flex justify-between items-end mb-8 border-b border-gray-700 pb-4">
-            <h2 class="text-3xl font-bold text-white">Partitions Populaires</h2>
+            <h2 class="text-3xl font-bold text-white">Partitions populaires</h2>
             <a href="/partitions" class="text-indigo-400 font-semibold hover:text-indigo-300 text-sm">Voir tout →</a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <x-partition-card />
-
-            <x-partition-card :partition="[
-                'titre' => 'Nocturne en Si bémol',
-                'compositeur' => 'Frédéric Chopin',
-                'genre' => 'Romantique',
-                'date' => '12 Fév 2023',
-                'arrangements_count' => 8,
-                'is_recent' => true,
-                'gradient' => 'linear-gradient(135deg, #10b981 0%, #34d399 100%)'
-            ]" />
-
-            <x-partition-card :partition="[
-                'titre' => 'Le Carnaval des Animaux',
-                'compositeur' => 'Camille Saint-Saëns',
-                'genre' => 'Classique',
-                'date' => '05 Jan 2024',
-                'arrangements_count' => 12,
-                'is_trending' => true,
-                'gradient' => 'linear-gradient(135deg, #ec4899 0%, #f472b6 100%)'
-            ]" />
+            @foreach($partitions as $partition)
+                <x-partition-card :partition="[
+                    'titre' => $partition->title,
+                    'compositeur' => $partition->composer,
+                    'genre' => $partition->genre,
+                    'date' => $partition->created_at->format('d M Y'),
+                    'arrangements_count' => $partition->arrangements_count ?? 0,
+                    'is_recent' => $partition->created_at->diffInDays(now()) <= 7,
+                    'gradient' => 'linear-gradient(135deg, #10b981 0%, #34d399 100%)'
+                ]" />
+            @endforeach
         </div>
     </section>
 
     <section class="mb-12">
-        <h2 class="text-3xl font-bold text-white mb-8 border-b border-gray-700 pb-4">Arrangements à la Une</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <x-arrangement-card />
+        <div class="flex justify-between items-end mb-8 border-b border-gray-700 pb-4">
+            <h2 class="text-3xl font-bold text-white">Arrangements à la une</h2>
+            <a href="/arrangements" class="text-indigo-400 font-semibold hover:text-indigo-300 text-sm">Voir tout →</a>
+        </div>
 
-            <x-arrangement-card :arrangement="[
-                'nom' => 'Fantaisie en Sol Mineur',
-                'arranger' => 'Jean-Michel Jarre',
-                'likes_count' => 128,
-                'dislikes_count' => 2,
-                'comments_count' => 45,
-                'note_moyenne' => 4.8,
-                'fichier_audio' => true
-            ]" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            @foreach($arrangements as $arrangement)
+                <x-arrangement-card :arrangement="[
+                    'nom' => $arrangement->title,
+                    'arranger' => $arrangement->user->username,
+                    'likes_count' => $arrangement->popularity,
+                    'dislikes_count' => 0,
+                    'comments_count' => $arrangement->comments->count() ?? 0,
+                    'note_moyenne' => $arrangement->note_moyenne ?? 0,
+                    'fichier_audio' => !empty($arrangement->file_audio)
+                ]" />
+            @endforeach
         </div>
     </section>
 @endsection

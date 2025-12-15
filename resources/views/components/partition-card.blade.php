@@ -64,7 +64,7 @@
                         <img
                             class="fit-picture"
                             src="../marque_page_icon_blanc.svg"
-                         alt=""/>Ajouter à ma list
+                         alt=""/>Ajouter à ma liste
                     </a>@endauth
             </div>
         @endif

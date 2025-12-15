@@ -20,7 +20,7 @@ class Arrangement extends Model
 
     public function partition()
     {
-        return $this->belongsTo(Track::class);
+        return $this->belongsTo(Partition::class);
     }
 
     public function comments()
