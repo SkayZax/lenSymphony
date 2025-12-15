@@ -27,8 +27,10 @@
         <li><a href="/" class="font-medium text-gray-300 hover:text-white transition {{ request()->is('/') ? 'text-white' : '' }}">Accueil</a></li>
         <li><a href="/partitions" class="font-medium text-gray-300 hover:text-white transition {{ request()->is('partitions*') ? 'text-white' : '' }}">Partitions</a></li>
         <li><a href="/contact" class="font-medium text-gray-300 hover:text-white transition {{ request()->is('contact') ? 'text-white' : '' }}">Contact</a></li>
+        <li><a href="/a_propos" class="font-medium text-gray-300 hover:text-white transition {{ request()->is('a_propos') ? 'text-white' : '' }}">À propos
+            </a></li>
 
-        @guest
+    @guest
             <li><a href="/login" class="px-5 py-2 rounded-lg border border-indigo-500 text-indigo-400 font-semibold hover:bg-indigo-600 hover:text-white transition">Connexion</a></li>
             <li><a href="/register" class="px-5 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition shadow-md">S'inscrire</a></li>
         @else
