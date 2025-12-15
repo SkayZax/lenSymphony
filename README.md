@@ -16,12 +16,12 @@
 
 ## Tableau des tâches
 
-| Membre du groupe | Tâches réalisées       | Tickets réalisés | OK ? |
-|------------------|------------------------|------------------|------|
-| Hugo             | Dictionnaire BDD       | #2               |  ✅    |
+| Membre du groupe | Tâches réalisées        | Tickets réalisés | OK ? |
+|------------------|-------------------------|------------------|------|
+| Hugo             | Dictionnaire BDD        | #2               | ✅    |
 | Loick            | Design / Logo Recherche | -                |      |
-| Mathis           | MCD MLD BDD            | #1               |      |
-
+| Mathis           | MCD MLD BDD             | #1               |      |
+| Hugo                | Migration et Model      |                  |      |
 
 
 ---
@@ -116,7 +116,6 @@ User "1" -- "*" Comment : Écrit >
 Arrangement "1" *-- "*" Comment : Reçoit >
 User "1" -- "*" Vote : Émet >
 Arrangement "1" *-- "*" Vote : Reçoit >
-@enduml
 ```
 
 ## Diagramme UML MLD de la BDD
