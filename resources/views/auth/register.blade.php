@@ -14,6 +14,13 @@
         </div>
 
         <div class="bg-gray-800 py-8 px-4 shadow-lg sm:rounded-xl sm:px-10 border border-gray-700">
+            @if ($errors->any())
+                <div style="background:red;color:white;padding:10px">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
             <form action="{{ route('register') }}" method="POST" class="space-y-6">
                 @csrf
 
@@ -22,8 +29,8 @@
                         Nom d'utilisateur
                     </label>
                     <div class="mt-1">
-                        <input id="name" name="name" type="text" required autofocus
-                               class="appearance-none block w-full px-3 py-2 border border-gray-600 rounded-lg shadow-sm placeholder-gray-500 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-200"
+                        <input id="username" name="username" type="text" required autofocus
+                               class="appearance-none block w-full px-3 py-2 border border-gray-600 rounded-lg shadow-sm bg-gray-700 text-white"
                                placeholder="Votre pseudo">
                     </div>
                 </div>
