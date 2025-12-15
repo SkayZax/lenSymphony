@@ -118,8 +118,84 @@ User "1" -- "*" Vote : Émet >
 Arrangement "1" *-- "*" Vote : Reçoit >
 @enduml
 ```
+<<<<<<< Updated upstream
 
 ## Diagramme UML MLD de la BDD
 ```plantuml
 
 ```
+=======
+```mermaid
+erDiagram
+    %% MLD - Modèle Logique de Données
+
+    USERS {
+        BigInt id PK
+        String username
+        String email
+        String password
+        String role
+    }
+
+    PARTITIONS {
+        BigInt id PK
+        BigInt user_id FK "Author"
+        String title
+        String genre
+    }
+
+    ARRANGEMENTS {
+        BigInt id PK
+        BigInt partition_id FK "Parent Partition"
+        BigInt user_id FK "Arranger"
+        String title
+        String file_audio
+    }
+
+    INSTRUMENTS {
+        BigInt id PK
+        String name
+    }
+
+    TRACKS {
+        BigInt id PK
+        BigInt arrangement_id FK
+        BigInt instrument_id FK
+        String track_name
+    }
+
+    COMMENTS {
+        BigInt id PK
+        BigInt user_id FK
+        BigInt arrangement_id FK
+        Text content
+        Integer rating
+    }
+
+    VOTES {
+        BigInt id PK
+        BigInt user_id FK
+        BigInt arrangement_id FK
+        Enum type
+    }
+
+    CONTACTS {
+        BigInt id PK
+        String email
+        Text message
+    }
+
+    %% Relations avec cardinalités (1,n)
+    USERS ||--o{ PARTITIONS : "creates"
+    USERS ||--o{ ARRANGEMENTS : "arranges"
+    USERS ||--o{ COMMENTS : "writes"
+    USERS ||--o{ VOTES : "casts"
+
+    PARTITIONS ||--o{ ARRANGEMENTS : "has"
+
+    ARRANGEMENTS ||--o{ TRACKS : "contains"
+    ARRANGEMENTS ||--o{ COMMENTS : "receives"
+    ARRANGEMENTS ||--o{ VOTES : "receives"
+
+    INSTRUMENTS ||--o{ TRACKS : "played_by"
+>>>>>>> Stashed changes
