@@ -18,6 +18,7 @@
 
 | Membre du groupe | Tâches réalisées       | Tickets réalisés | OK ? |
 |------------------|------------------------|------------------|------|
+<<<<<<< Updated upstream
 | Hugo             | Dictionnaire BDD       | #2               |  ✅    |
 | Loick            | Design / Logo Recherche | -                |      |
 | Mathis           | MCD MLD BDD            | #1               |      |
@@ -118,3 +119,8 @@ User "1" -- "*" Vote : Émet >
 Arrangement "1" *-- "*" Vote : Reçoit >
 @enduml
 ```
+=======
+| Hugo             | Dictionnaire BDD       | #2               | ✅   |
+| Loick            | Design / Logo Recherche | -               |      |
+| Mathis           | MCD MLD BDD            | #1               |      |
+>>>>>>> Stashed changes
