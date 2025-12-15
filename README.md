@@ -20,9 +20,9 @@
 |------------------|-----------------------------------------------|------------------|------|
 | Hugo             | Dictionnaire BDD                              | #2               | ✅    |
 | Loick            | Design / Logo Recherche / Component / Accueil | #3               |      |
-| Mathis           | MCD MLD BDD                                   | #1               |      |
-| Hugo             | Migration et Model                            | #4               |      |
-| Mathis           | Seeders                                       | #5               |      |
+| Mathis           | MCD MLD BDD                                   | #1               |   ✅   |
+| Hugo                | Migration et Model                            | #4               |  ✅    |
+| Mathis | Seeders | #5 | |
 
 
 ---
