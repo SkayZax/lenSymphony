@@ -13,7 +13,6 @@
 
 <div class="bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-700">
     <div class="flex gap-4 items-start mb-4">
-        {{-- Icône carrée --}}
         <div class="w-12 h-12 flex-shrink-0 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center text-white shadow-sm">
             <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
                 <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
@@ -26,7 +25,6 @@
         </div>
     </div>
 
-    {{-- Stats Bar --}}
     <div class="flex items-center gap-4 py-3 border-y border-gray-700 text-sm text-gray-400 mb-4">
         <span class="flex items-center gap-1 hover:text-indigo-400 transition">
             👍 {{ $arrangement['likes_count'] }}
@@ -44,7 +42,7 @@
         @endif
     </div>
 
-    @if($showActions)
+
         <div class="flex gap-2">
             @auth
                 <a href="#" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-center py-2 rounded-lg text-sm font-semibold transition">
@@ -61,5 +59,5 @@
                 </a>
             @endauth
         </div>
-    @endif
+
 </div>

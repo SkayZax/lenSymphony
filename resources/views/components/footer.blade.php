@@ -11,7 +11,6 @@
 
         <div class="flex flex-col md:flex-row gap-12 md:gap-24 lg:gap-32">
 
-            {{-- Navigation --}}
             <div>
                 <h3 class="mb-6 text-lg text-white font-semibold border-b-2 border-indigo-500 inline-block pb-1">Navigation</h3>
                 <ul class="space-y-3 text-gray-300">
@@ -41,7 +40,6 @@
         </div>
     </div>
 
-    {{-- Bas de page --}}
     <div class="text-center mt-12 pt-8 border-t border-gray-700/50">
         <p class="text-gray-500 text-sm mb-4">&copy; 2025 LenSymphony. Tous droits réservés.</p>
         <div class="flex justify-center gap-6 text-sm font-medium text-gray-400">

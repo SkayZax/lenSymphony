@@ -10,7 +10,7 @@
         'is_recent' => false,
         'is_trending' => false,
     ],
-    'showActions' => true
+    'showCard' => true
 ])
 
 <div class="bg-gray-800 border border-gray-700 rounded-xl shadow-lg overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/10 transition-shadow duration-300 flex flex-col h-full">
@@ -40,17 +40,17 @@
 
         <div class="flex flex-wrap gap-3 text-xs text-gray-400 font-medium mb-6 pt-4 border-t border-gray-700 mt-auto">
             <span class="flex items-center gap-1 bg-gray-700 px-2 py-1 rounded">
-                🎵 {{ $partition['genre'] ?? 'N/A' }}
+                 {{ $partition['genre'] ?? 'N/A' }}
             </span>
             <span class="flex items-center gap-1 bg-gray-700 px-2 py-1 rounded">
-                📅 {{ $partition['date'] ?? 'N/A' }}
+                 {{ $partition['date'] ?? 'N/A' }}
             </span>
             <span class="flex items-center gap-1 bg-gray-700 px-2 py-1 rounded">
-                🎼 {{ $partition['arrangements_count'] }} arr.
+                 {{ $partition['arrangements_count'] }} arr.
             </span>
         </div>
 
-        @if($showActions)
+        @if($showCard)
             <div class="flex gap-2 mt-auto">
                 @auth
                     <a href="#" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-semibold transition">
