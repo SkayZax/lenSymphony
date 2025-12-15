@@ -16,12 +16,18 @@ Route::get('/', function () {
 Route::get('/a_propos',function(){
     return view ('a_propos');
 });
+
 Route::get('/contact',function(){
     return view ('contact');
 });
 
 Route::get('/partitions',function(){
     return view ('partitions');
+});
+
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 });
 
 
@@ -34,6 +40,7 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/forgot-password', [AuthController::class, 'showForgotForm'])->name('password.request');
     Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
-});
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+});
