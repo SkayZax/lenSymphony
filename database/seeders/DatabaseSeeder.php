@@ -41,29 +41,28 @@ class DatabaseSeeder extends Seeder
         // On fusionne tous les users dans une collection pour les réutiliser plus tard
         $allUsers = $users->push($admin, $arranger, $pianist);
 
-        // 2. Création des Instruments (via Factory avec noms uniques)
+        // Création des Instruments (via Factory avec noms uniques)
         $instruments = Instrument::factory(10)->create();
 
-        // 3. Création des Partitions
+
         // On crée 20 partitions, en les attribuant aléatoirement aux utilisateurs existants
         $partitions = Partition::factory(20)
             ->recycle($allUsers)
             ->create();
 
-        // 4. Création des Arrangements
         // On crée 40 arrangements, liés aux partitions et users existants
         $arrangements = Arrangement::factory(40)
             ->recycle($allUsers)
             ->recycle($partitions)
             ->create();
 
-        // 5. Création des Commentaires
+        // Création des Commentaires
         Comment::factory(100)
             ->recycle($allUsers)
             ->recycle($arrangements)
             ->create();
 
-        // 6. Création des Contacts
+        //Création des Contacts
         Contact::factory(5)->create();
 
 
