@@ -57,10 +57,15 @@
                         Détails
                     </a>
                 @else
+
+
+
                     <a href="/login" class="flex-1 text-center bg-gray-700 text-gray-300 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">
-                        Connexion
-                    </a>
-                @endauth
+                        <img
+                            class="fit-picture"
+                            src="../marque_page_icon_blanc.svg"
+                         alt=""/>Ajouter à ma list
+                    </a>@endauth
             </div>
         @endif
     </div>
