@@ -30,7 +30,7 @@ L’IA a été utilisée comme assistant technique pour accélérer le développ
 | Mathis           | MCD MLD BDD                                                                        | #1               | ✅   |
 | Hugo             | Migration et Model                                                                 | #4               | ✅   |
 | Mathis           | Seeders                                                                            | #5               | ✅   |
-| Loick            | Pages Statiques                                                                    | #11              |      |
+| Loick            | Pages Statiques                                                                    | #11              | ✅   |
 | Hugo             | Implémentation Controller Accueil                                                  | #12              | ✅   |
 | Hugo             | Installation Fortify + Config                                                      | #6               |      |
 |                  | Création d’un composant modèle Blade pour l’authentification et des vues associées | #7               |      |
