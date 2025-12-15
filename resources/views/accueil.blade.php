@@ -22,7 +22,7 @@
 
     <section class="mb-20">
         <div class="flex justify-between items-end mb-8 border-b border-gray-700 pb-4">
-            <h2 class="text-3xl font-bold text-white">Partitions Populaires</h2>
+            <h2 class="text-3xl font-bold text-white">Partitions populaires</h2>
             <a href="/partitions" class="text-indigo-400 font-semibold hover:text-indigo-300 text-sm">Voir tout →</a>
         </div>
 
@@ -42,19 +42,23 @@
     </section>
 
     <section class="mb-12">
-        <h2 class="text-3xl font-bold text-white mb-8 border-b border-gray-700 pb-4">Arrangements à la Une</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <x-arrangement-card />
+        <div class="flex justify-between items-end mb-8 border-b border-gray-700 pb-4">
+            <h2 class="text-3xl font-bold text-white">Arrangements à la une</h2>
+            <a href="/arrangements" class="text-indigo-400 font-semibold hover:text-indigo-300 text-sm">Voir tout →</a>
+        </div>
 
-            <x-arrangement-card :arrangement="[
-                'nom' => 'Fantaisie en Sol Mineur',
-                'arranger' => 'Jean-Michel Jarre',
-                'likes_count' => 128,
-                'dislikes_count' => 2,
-                'comments_count' => 45,
-                'note_moyenne' => 4.8,
-                'fichier_audio' => true
-            ]" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            @foreach($arrangements as $arrangement)
+                <x-arrangement-card :arrangement="[
+                    'nom' => $arrangement->title,
+                    'arranger' => $arrangement->user->username,
+                    'likes_count' => $arrangement->popularity,
+                    'dislikes_count' => 0,
+                    'comments_count' => $arrangement->comments->count() ?? 0,
+                    'note_moyenne' => $arrangement->note_moyenne ?? 0,
+                    'fichier_audio' => !empty($arrangement->file_audio)
+                ]" />
+            @endforeach
         </div>
     </section>
 @endsection
