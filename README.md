@@ -14,6 +14,17 @@
 
 ---
 
+## URL des Jalons
+
+| N° | URL                                                                                |
+|----|------------------------------------------------------------------------------------|
+| 1  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon1) |
+| 2  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon2) |
+| 3  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon3) |
+| 4  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon4) |
+
+---
+
 ## Utilisation de l'IA
 
 L’IA a été utilisée comme assistant technique pour accélérer le développement de **LenSymphony-Web**, notamment pour générer des migrations et modèles Laravel, proposer des exemples de design Blade et aider à résoudre des bugs.
