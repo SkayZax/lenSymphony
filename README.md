@@ -19,9 +19,9 @@
 | N° | URL                                                                                |
 |----|------------------------------------------------------------------------------------|
 | 1  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon1) |
-| 2  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon2) |
-| 3  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon3) |
-| 4  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon4) |
+| 2  | [Jalon2](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon2) |
+| 3  | [Jalon3](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon3) |
+| 4  | [Jalon4](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon4) |
 
 ---
 
