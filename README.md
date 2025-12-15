@@ -2,3 +2,4 @@
 
 # Cossart Hugo
 # Mathis Poirier
+# Davi Loick
