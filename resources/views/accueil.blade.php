@@ -14,7 +14,7 @@
             <a href="/partitions" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                 Découvrir les partitions
             </a>
-            <a href="/about" class="bg-gray-700 text-gray-200 border border-gray-600 px-8 py-3 rounded-xl font-bold hover:bg-gray-600 transition shadow-sm">
+            <a href="/a_propos" class="bg-gray-700 text-gray-200 border border-gray-600 px-8 py-3 rounded-xl font-bold hover:bg-gray-600 transition shadow-sm">
                 En savoir plus
             </a>
         </div>
