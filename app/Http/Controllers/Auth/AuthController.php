@@ -54,12 +54,15 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         try {
-            // Validation
             $messages = [
                 'password.required'  => 'Le mot de passe est obligatoire.',
                 'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
                 'password.min'       => 'Le mot de passe doit contenir au moins 8 caractères.',
                 'password.regex'     => 'Le mot de passe doit contenir au moins une majuscule, une minuscule et un chiffre.',
+                'avatar.image'       => 'Le fichier doit être une image.',
+                'avatar.mimes'       => 'L’avatar doit être au format PNG ou JPEG.',
+                'avatar.max'         => 'L’avatar ne doit pas dépasser 2 Mo.',
+                'avatar.dimensions'  => 'L’avatar doit mesurer au maximum 512x512 pixels.',
             ];
 
             $validated = $request->validate([
@@ -71,9 +74,15 @@ class AuthController extends Controller
                     'min:8',
                     'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
                 ],
+                'avatar' => [
+                    'nullable',
+                    'image',
+                    'mimes:jpeg,png',
+                    'max:2048',          // 2 Mo
+                    'dimensions:max_width=512,max_height=512',
+                ],
             ], $messages);
         } catch (\Illuminate\Validation\ValidationException $e) {
-            // On prend toutes les erreurs et on les concatène
             $errors = implode(' ', array_map(fn($v) => $v[0], $e->errors()));
 
             return back()
@@ -82,12 +91,20 @@ class AuthController extends Controller
                 ->withInput();
         }
 
+        // Gestion de l'avatar
+        if ($request->hasFile('avatar')) {
+            $avatarPath = $request->file('avatar')->store('avatars', 'public');
+        } else {
+            $avatarPath = 'avatars/default.png';
+        }
+
         // Crée le compte
         $user = User::create([
             'username' => $validated['username'],
             'email'    => $validated['email'],
             'password' => Hash::make($validated['password']),
             'role'     => 'user',
+            'avatar'   => $avatarPath,
         ]);
 
         Auth::login($user);

@@ -33,9 +33,10 @@
             <li><a href="/login" class="px-5 py-2 rounded-lg border border-indigo-500 text-indigo-400 font-semibold hover:bg-indigo-600 hover:text-white transition">Connexion</a></li>
             <li><a href="/register" class="px-5 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition shadow-md">S'inscrire</a></li>
         @else
+            <img src="{{ asset('storage/' . ($user->avatar ?? 'avatars/default_1.png')) }}" alt="Avatar" class="w-12 h-12 rounded-full">
             <li><a href="/profile" class="font-medium text-gray-300 hover:text-white">Mon Profil</a></li>
 
-            @if(true)
+        @if(true)
                 <li><a href="/partitions/create" class="px-4 py-2 rounded-lg border border-indigo-500 text-indigo-400 text-sm font-semibold hover:bg-gray-800 transition">Nouvelle Partition</a></li>
             @endif
 
