@@ -23,12 +23,13 @@
 | Mathis           | MCD MLD BDD                                                                        | #1               | ✅    |
 | Hugo             | Migration et Model                                                                 | #4               | ✅    |
 | Mathis           | Seeders                                                                            | #5               |      |
+| Mathis           | Pages Statiques                                                                    | #11              |      |
 | Hugo             | Installation Fortify + Config                                                      | #6               |      |
 |                  | Création d’un composant modèle Blade pour l’authentification et des vues associées | #7               |      |
 |                  | La page profil utilisateur                                                         | #8               |      |
 |                  | Gestion des rôles utilisateurs et des permissions                                  | #9               |      |
 |                  | Adaptation des vues                                                                | #10              |      |
-|                  |                                                                                    |||
+|                  |                                                                                    |                  |      |
 
 
 ---
