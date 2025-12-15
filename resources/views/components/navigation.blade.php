@@ -25,7 +25,7 @@
         <li><a href="/" class="font-medium text-gray-300 hover:text-white transition ">Accueil</a></li>
         <li><a href="/partitions" class="font-medium text-gray-300 hover:text-white transition ">Partitions</a></li>
         <li><a href="/contact" class="font-medium text-gray-300 hover:text-white transition ">Contact</a></li>
-        <li><a href="/a_propos" class="font-medium text-gray-300 hover:text-white transition ">À propos
+        <li><a href="/a_propos"  class="font-medium text-gray-300 hover:text-white transition ">À propos
             </a></li>
 
     @guest
