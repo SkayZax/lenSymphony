@@ -13,7 +13,6 @@ class Track extends Model
         'title', 'composer', 'description', 'genre', 'file_musicxml', 'file_pdf', 'popularity', 'user_id'
     ];
 
-    // Relations
     public function user()
     {
         return $this->belongsTo(User::class);
