@@ -7,18 +7,6 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PartitionController;
 
-/*
-|--------------------------------------------------------------------------
-| Pages publiques
-|--------------------------------------------------------------------------
-*/
-
-// Contrôleurs principaux (Assurez-vous que ces fichiers existent bien dans ces namespaces)
-use App\Http\Controllers\PartitionController;
-use App\Http\Controllers\ArrangementController;
-use App\Http\Controllers\Admin\AdminController;         // À vérifier selon votre structure de dossiers
-use App\Http\Controllers\Admin\AdminUserController;     // À vérifier selon votre structure de dossiers
-use App\Http\Controllers\Arrangeur\ArrangeurController; // À vérifier selon votre structure de dossiers
 
 /*
 |--------------------------------------------------------------------------
