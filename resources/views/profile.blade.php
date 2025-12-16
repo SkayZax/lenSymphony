@@ -33,20 +33,8 @@
 
                 {{-- Avatar --}}
                 <div class="flex items-center space-x-6">
-                    {{-- Assurez-vous que la directive asset('storage/...') fonctionne après l'exécution de php artisan storage:link --}}
-                    @php
-                        $avatarPath = Auth::user()->avatar;
 
-                        $hasValidAvatar = $avatarPath && file_exists(public_path('storage/' . $avatarPath));
-                    @endphp
-                    @if($hasValidAvatar)
-                        <img src="{{ asset('storage/' . (Auth::user()->avatar ?? 'avatars/default_1.png')) }}"  class="w-20 h-20 rounded-full object-cover border-4 border-indigo-600" alt="Avatar utilisateur">
-
-                    @else
-                        <img src="{{ asset('images/utilisateur_par_defaut.png') }}"  class="w-20 h-20 rounded-full object-cover " alt="Avatar par défaut">
-
-
-                    @endif
+                    <img src="{{ asset('storage/' . (Auth::user()->avatar ?? 'avatars/default_1.png')) }}"  class="w-20 h-20 rounded-full object-cover " alt="Avatar par défaut">
 
                     <div>
                         <label for="avatar" class="block text-sm font-medium text-gray-300 mb-2">

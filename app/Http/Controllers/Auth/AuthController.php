@@ -95,7 +95,7 @@ class AuthController extends Controller
         if ($request->hasFile('avatar')) {
             $avatarPath = $request->file('avatar')->store('avatars', 'public');
         } else {
-            $avatarPath = 'avatars/default.png';
+            $avatarPath = 'avatars/default_1.png';
         }
 
         // Crée le compte
