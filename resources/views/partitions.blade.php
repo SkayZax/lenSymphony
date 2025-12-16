@@ -20,17 +20,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($partitions as $partition)
-                <x-partition-card :partition="[
-                    'id' => $partition->id,
-                    'titre' => $partition->title,
-                    'compositeur' => $partition->composer,
-                    'genre' => $partition->genre,
-                    'date' => $partition->created_at->format('d M Y'),
-                    'user_id' => $partition->user_id,
-                    'arrangements_count' => $partition->arrangements_count,
-                    'is_recent' => $partition->created_at->diffInDays(now()) <= 7,
-                    'gradient' => 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)'
-                ]" />
+                <x-partition-card :partition='$partition' />
             @empty
 
 
