@@ -59,9 +59,12 @@
             <div class="flex flex-col gap-2 mt-auto">
                 <div class="flex gap-2">
                     @auth
-                        <a href="#" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-semibold transition">
-                            Voir
-                        </a>
+                        @if(!empty($partition['id']))
+                            <a href="{{ route('partitions.show', $partition['id']) }}"
+                               class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-semibold transition">
+                                Voir
+                            </a>
+                        @endif
                     @else
                         <a href="{{ route('login') }}" class="flex-1 text-center bg-gray-700 text-gray-300 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">
                             Se connecter pour voir

@@ -25,15 +25,18 @@ Route::view('/contact', 'contact');
 
 /*
 |--------------------------------------------------------------------------
-| Partitions publiques
+| Partitionss
 |--------------------------------------------------------------------------
 */
+
+Route::middleware(['auth', 'role:admin,arranger'])->group(function () {
+    Route::get('/partitions/{partition}', [PartitionController::class, 'show'])
+        ->name('partitions.show');
+});
 
 Route::get('/partitions', [PartitionController::class, 'index'])
     ->name('partitions.index');
 
-Route::get('/partitions/{partition}', [PartitionController::class, 'show'])
-    ->name('partitions.show');
 
 /*
 |--------------------------------------------------------------------------
