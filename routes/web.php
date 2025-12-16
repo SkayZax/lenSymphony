@@ -38,6 +38,52 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 });
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+
+    // Dashboard admin
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+
+    // Gestion des utilisateurs
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+    // Partitions
+    Route::post('/partitions', [PartitionController::class, 'store'])->name('partitions.store');
+    Route::put('/partitions/{partition}', [PartitionController::class, 'update'])->name('partitions.update');
+    Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])->name('partitions.destroy');
+
+    // Arrangements
+    Route::post('/arrangements', [ArrangementController::class, 'store'])->name('arrangements.store');
+    Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])->name('arrangements.update');
+    Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])->name('arrangements.destroy');
+});
+Route::middleware(['auth', 'role:arrangeur'])->prefix('arrangeur')->name('arrangeur.')->group(function () {
+
+    // Tableau de bord arrangeur
+    Route::get('/dashboard', [ArrangeurController::class, 'index'])->name('dashboard');
+
+    // Partitions (propriétaire uniquement)
+    Route::put('/partitions/{partition}', [PartitionController::class, 'update'])
+        ->middleware('can:update,partition')
+        ->name('partitions.update');
+
+    Route::delete('/partitions/{partition}', [PartitionController::class, 'destroy'])
+        ->middleware('can:delete,partition')
+        ->name('partitions.destroy');
+
+    // Arrangements
+    Route::post('/arrangements', [ArrangementController::class, 'store'])->name('arrangements.store');
+
+    Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])
+        ->middleware('can:update,arrangement')
+        ->name('arrangements.update');
+
+    Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])
+        ->middleware('can:delete,arrangement')
+        ->name('arrangements.destroy');
+});
+
+
 
 
 Route::middleware('guest')->group(function () {
