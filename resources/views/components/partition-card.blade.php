@@ -14,7 +14,7 @@
 
 <div class="bg-gray-800 border border-gray-700 rounded-xl shadow-lg overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/10 transition-shadow duration-300 flex flex-col h-full">
     <div class="h-48 relative flex items-center justify-center"
-         style="background: linear-gradient(to right, #4f46e5, #9333ea)">
+         style="background: linear-gradient(to right, #56e546, #33eabf)">
 
         <svg viewBox="0 0 24 24" fill="currentColor" class="w-16 h-16 text-white opacity-90">
             <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
