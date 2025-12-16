@@ -101,11 +101,15 @@
                     <li><span class="font-semibold text-indigo-400">Inscrit depuis :</span> {{ $user->created_at->translatedFormat('j F Y') }}</li>
                 </ul>
             </div>
-            <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 shadow-md">
-                <h2 class="text-xl font-bold text-white mb-3 border-b border-gray-700 pb-2">Mes Interactions</h2>
-                <div class="space-y-2 text-gray-400 text-sm">
-                    <p>La gestion de vos **commentaires** et de vos **notes (likes/dislikes)** sera ajoutée ultérieurement dans cet espace.</p>
-                    <p class="italic">Fonctionnalités en cours de développement.</p>
+            {{-- Section Commentaires --}}
+            <div class="mt-8">
+                <h2 class="text-xl font-bold text-white mb-4">Mes Commentaires</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    @forelse ($comments as $comment)
+                        <x-comment-card :comment="$comment" />
+                    @empty
+                        <p class="text-gray-400">Vous n'avez pas encore posté de commentaires.</p>
+                    @endforelse
                 </div>
             </div>
         </div>
