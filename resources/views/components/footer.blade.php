@@ -2,7 +2,9 @@
     <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between gap-12 lg:gap-8">
 
         <div class="lg:w-1/3 space-y-4">
-            <h3 class="text-2xl text-indigo-400 font-bold tracking-wide">LenSymphony</h3>
+            <span class="text-white font-extrabold text-xl tracking-tight hidden sm:inline">
+                Len<span class="text-indigo-500">Symphony</span>
+            </span>
             <p class="text-gray-400 leading-relaxed max-w-sm">
                 La plateforme collaborative de référence pour la gestion, l'orchestration et le partage de vos partitions musicales.
             </p>

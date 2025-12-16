@@ -72,28 +72,28 @@
                 @if($canManage && $hasId)
                     <div class="flex gap-2 pt-2 border-t border-gray-700">
                         @if($role === 'admin')
-                            <form action="{{ route('admin.partitions.update', $partition['id']) }}" method="POST" class="flex-1">
+                            <form action="#" method="POST" class="flex-1">
                                 @csrf @method('PUT')
                                 <button type="submit" class="w-full text-center bg-gray-700 hover:bg-yellow-600 text-white py-1 rounded text-xs transition">
                                     Modifier
                                 </button>
                             </form>
 
-                            <form action="{{ route('admin.partitions.destroy', $partition['id']) }}" method="POST" class="flex-1">
+                            <form action="#" method="POST" class="flex-1">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="w-full bg-gray-700 hover:bg-red-600 text-white py-1 rounded text-xs transition" onclick="return confirm('Supprimer cette partition ?')">
                                     Supprimer
                                 </button>
                             </form>
                         @elseif($role === 'arrangeur')
-                            <form action="{{ route('arrangeur.partitions.update', $partition['id']) }}" method="POST" class="flex-1">
+                            <form action="#" method="POST" class="flex-1">
                                 @csrf @method('PUT')
                                 <button type="submit" class="w-full text-center bg-gray-700 hover:bg-yellow-600 text-white py-1 rounded text-xs transition">
                                     Modifier
                                 </button>
                             </form>
 
-                            <form action="{{ route('arrangeur.partitions.destroy', $partition['id']) }}" method="POST" class="flex-1">
+                            <form action="#" method="POST" class="flex-1">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="w-full bg-gray-700 hover:bg-red-600 text-white py-1 rounded text-xs transition" onclick="return confirm('Supprimer cette partition ?')">
                                     Supprimer
