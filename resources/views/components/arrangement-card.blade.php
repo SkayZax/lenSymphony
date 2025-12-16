@@ -91,13 +91,13 @@
                 @if($canManage && $hasId)
                     <div class="flex gap-2 pt-2 border-t border-gray-700/50 mt-2">
                         @if($role === 'admin')
-                            <form action="{{ route('admin.arrangements.update', $arrangement['id']) }}" method="POST" class="flex-1">
+                            <form action="{{ route('arrangements.update', $arrangement['id']) }}" method="POST" class="flex-1">
                                 @csrf @method('PUT')
                                 <button type="submit" class="w-full bg-gray-700 hover:bg-yellow-600 text-white py-1 rounded text-xs transition">
                                     Modifier
                                 </button>
                             </form>
-                            <form action="{{ route('admin.arrangements.destroy', $arrangement['id']) }}" method="POST" class="flex-1">
+                            <form action="{{ route('arrangements.destroy', $arrangement['id']) }}" method="POST" class="flex-1">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="w-full bg-gray-700 hover:bg-red-600 text-white py-1 rounded text-xs transition" onclick="return confirm('Supprimer cet arrangement ?')">
                                     Supprimer
@@ -105,13 +105,13 @@
                             </form>
 
                         @elseif($role === 'arrangeur')
-                            <form action="{{ route('arrangeur.arrangements.update', $arrangement['id']) }}" method="POST" class="flex-1">
+                            <form action="{{ route('arrangements.update', $arrangement['id']) }}" method="POST" class="flex-1">
                                 @csrf @method('PUT')
                                 <button type="submit" class="w-full bg-gray-700 hover:bg-yellow-600 text-white py-1 rounded text-xs transition">
                                     Modifier
                                 </button>
                             </form>
-                            <form action="{{ route('arrangeur.arrangements.destroy', $arrangement['id']) }}" method="POST" class="flex-1">
+                            <form action="{{ route('arrangements.destroy', $arrangement['id']) }}" method="POST" class="flex-1">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="w-full bg-gray-700 hover:bg-red-600 text-white py-1 rounded text-xs transition" onclick="return confirm('Supprimer cet arrangement ?')">
                                     Supprimer

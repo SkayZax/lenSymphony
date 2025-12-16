@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArrangementController;
 use App\Models\Arrangement;
 use App\Models\Partition;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,20 @@ Route::get('/', function () {
 
 Route::view('/a_propos', 'a_propos');
 Route::view('/contact', 'contact');
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Arrangements
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:admin,arrangeur'])->group(function () {
+    Route::resource('arrangements', ArrangementController::class)->except(['create', 'edit']);
+});
+
+
 
 /*
 |--------------------------------------------------------------------------
