@@ -40,6 +40,30 @@
                 @else
                     <a href="{{ route('profile') }}" class="font-medium text-gray-300 hover:text-white">
 
+                    @if(auth()->user()->role === 'admin')
+                        <li>
+                            <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-lg border border-indigo-500 text-indigo-400 text-sm font-semibold hover:bg-gray-800 transition">
+                                Admin
+                            </a>
+                        </li>
+                    @endif
+
+                    @if(auth()->user()->role === 'arrangeur')
+                        <li>
+                            <a href="{{ route('arrangeur.dashboard') }}" class="px-4 py-2 rounded-lg border border-indigo-500 text-indigo-400 text-sm font-semibold hover:bg-gray-800 transition">
+                                Tableau de bord
+                            </a>
+                        </li>
+                    @endif
+
+                    @if(in_array(auth()->user()->role, ['admin', 'arrangeur'], true))
+                        <li>
+                            <a href="/partitions/create" class="px-4 py-2 rounded-lg border border-indigo-500 text-indigo-400 text-sm font-semibold hover:bg-gray-800 transition">
+                                Nouvelle Partition
+                            </a>
+                        </li>
+                    @endif
+
                     <img src="{{ asset('storage/' . (Auth::user()->avatar ?? 'avatars/default_1.png')) }}"  class="w-12 h-12 rounded-full" alt="Avatar utilisateur">
 
                     </a>
