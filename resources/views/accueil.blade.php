@@ -6,14 +6,29 @@
         <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8">
             Créez, orchestrez et partagez vos arrangements musicaux avec une communauté passionnée.
         </p>
-        <div class="flex justify-center gap-4">
-            <a href="/partitions" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                Découvrir les partitions
-            </a>
-            <a href="/a_propos" class="bg-gray-700 text-gray-200 border border-gray-600 px-8 py-3 rounded-xl font-bold hover:bg-gray-600 transition shadow-sm">
-                En savoir plus
-            </a>
-        </div>
+
+        @guest
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="/partitions" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Découvrir les partitions
+                </a>
+
+            </div>
+        @else
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="/partitions" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Voir les partitions
+                </a>
+
+
+
+                @if(in_array(auth()->user()->role, ['admin', 'arrangeur'], true))
+                    <a href="/partitions/create" class="bg-gray-700 text-gray-200 border border-gray-600 px-8 py-3 rounded-xl font-bold hover:bg-gray-600 transition shadow-sm">
+                        Nouvelle partition
+                    </a>
+                @endif
+            </div>
+        @endguest
     </section>
 
     <section class="mb-20">
@@ -25,10 +40,12 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($partitions as $partition)
                 <x-partition-card :partition="[
+                    'id' => $partition->id,
                     'titre' => $partition->title,
                     'compositeur' => $partition->composer,
                     'genre' => $partition->genre,
                     'date' => $partition->created_at->format('d M Y'),
+                    'user_id' => $partition->user_id,
                     'arrangements_count' => $partition->arrangements_count,
                     'is_recent' => $partition->created_at->diffInDays(now()) <= 7,
                     'gradient' => 'linear-gradient(135deg, #10b981 0%, #34d399 100%)'
