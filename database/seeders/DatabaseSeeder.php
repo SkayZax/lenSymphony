@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         $arranger = User::factory()->create([
             'username' => 'Gerard Getta',
             'email' => 'Gerard.Getta@domain.fr',
-            'role' => 'arrangeur',
+            'role' => 'arranger',
             'password' => Hash::make('GrosSecret25'),
         ]);
 
