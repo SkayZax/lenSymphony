@@ -114,6 +114,9 @@ Route::middleware(['auth', 'role:arrangeur'])->prefix('arrangeur')->name('arrang
         ->middleware('can:delete,arrangement')
         ->name('arrangements.destroy');
 });
+// Route publique pour voir un arrangement
+Route::get('/arrangements/{arrangement}', [ArrangementController::class, 'show'])
+    ->name('arrangements.show');
 
 
 Route::middleware('guest')->group(function () {
