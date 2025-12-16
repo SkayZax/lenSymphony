@@ -13,6 +13,19 @@ use App\Http\Controllers\PartitionController;
 |--------------------------------------------------------------------------
 */
 
+// Contrôleurs principaux (Assurez-vous que ces fichiers existent bien dans ces namespaces)
+use App\Http\Controllers\PartitionController;
+use App\Http\Controllers\ArrangementController;
+use App\Http\Controllers\Admin\AdminController;         // À vérifier selon votre structure de dossiers
+use App\Http\Controllers\Admin\AdminUserController;     // À vérifier selon votre structure de dossiers
+use App\Http\Controllers\Arrangeur\ArrangeurController; // À vérifier selon votre structure de dossiers
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/', function () {
     $partitions = Partition::orderByDesc('popularity')->take(6)->get();
     $arrangements = Arrangement::with('partition', 'user')->orderByDesc('popularity')->take(4)->get();
