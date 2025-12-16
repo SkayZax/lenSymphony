@@ -14,6 +14,17 @@
 
 ---
 
+## URL des Jalons
+
+| N° | URL                                                                                |
+|----|------------------------------------------------------------------------------------|
+| 1  | [Jalon1](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon1) |
+| 2  | [Jalon2](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon2) |
+| 3  | [Jalon3](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon3) |
+| 4  | [Jalon4](https://gitlab.univ-artois.fr/hugo_cossart/lensymphony-web/-/tags/Jalon4) |
+
+---
+
 ## Utilisation de l'IA
 
 L’IA a été utilisée comme assistant technique pour accélérer le développement de **LenSymphony-Web**, notamment pour générer des migrations et modèles Laravel, proposer des exemples de design Blade et aider à résoudre des bugs.
@@ -23,25 +34,26 @@ L’IA a été utilisée comme assistant technique pour accélérer le développ
 
 ## Tableau des tâches
 
-| Membre du groupe | Tâches réalisées                                                                   | Tickets réalisés | OK ? |
-|------------------|------------------------------------------------------------------------------------|------------------|------|
-| Hugo             | Dictionnaire BDD                                                                   | #2               | ✅   |
-| Loick            | Design / Logo Recherche / Component / Accueil                                      | #3               | ✅   |
-| Mathis           | MCD MLD BDD                                                                        | #1               | ✅   |
-| Hugo             | Migration et Model                                                                 | #4               | ✅   |
-| Mathis           | Seeders                                                                            | #5               | ✅   |
-| Loick            | Pages Statiques                                                                    | #11              | ✅   |
-| Hugo             | Implémentation Controller Accueil                                                  | #12              | ✅   |
-| Hugo             | Installation Fortify + Config                                                      | #6               |      |
-|                  | Création d’un composant modèle Blade pour l’authentification et des vues associées | #7               |      |
-|                  | La page profil utilisateur                                                         | #8               |      |
-|                  | Gestion des rôles utilisateurs et des permissions                                  | #9               |      |
-|                  | Adaptation des vues                                                                | #10              |      |
-|                  |                                                                                    |                  |      |
+| Membre du groupe | Tâches réalisées                                                                                                                                                                                  | Tickets réalisés  | OK ? |
+|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|------|
+| Hugo             | Dictionnaire BDD                                                                                                                                                                                  | #2                | ✅    |
+| Loick            | Design / Logo Recherche / Component / Accueil                                                                                                                                                     | #3                | ✅    |
+| Mathis           | MCD MLD BDD                                                                                                                                                                                       | #1                | ✅    |
+| Hugo             | Migration et Model                                                                                                                                                                                | #4                | ✅    |
+| Mathis           | Seeders                                                                                                                                                                                           | #5                | ✅    |
+| Loick            | Pages Statiques                                                                                                                                                                                   | #11               | ✅    |
+| Hugo             | Implémentation Controller Accueil                                                                                                                                                                 | #12               | ✅    |
+| Hugo             | Installation Fortify + Config                                                                                                                                                                     | #6                |      |
+|                  | Création d’un composant modèle Blade pour l’authentification et des vues associées                                                                                                                | #7                |      |
+| Hugo             | Ajout du controlleur Login et link dans les routes et vues Blade                                                                                                                                  | #13               |      |
+|                  | La page profil utilisateur                                                                                                                                                                        | #8                |      |
+| Hugo             | Gestion des rôles utilisateurs et des permissions                                                                                                                                                 | #9                |      |
+| Mathis           | Adaptation des vues                                                                                                                                                                               | #10               |      |
+| Loick ?          | Créer les vues d'après les consignes : vue profil, vue modifier profil, vue supprimer, vue -> partitions, modifier partitions, suppression, vue, creation -> arrangements, suppression, modifier,creation |                   |      |
 
 
 ---
-Dictionnaire de donnée
+
 ##  Dictionnaire de données
 
 ###  Table `users`

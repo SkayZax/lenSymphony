@@ -1,8 +1,4 @@
-@extends('layout.app')
-
-@section('title', 'À propos')
-
-@section('content')
+<x-layout title="À propos">
     <div class="text-center max-w-3xl mx-auto py-12 px-4">
         <h1 class="text-4xl font-extrabold text-white mb-6">
             À propos de <span class="text-indigo-500">LenSymphony</span>
@@ -70,4 +66,5 @@
             Nous contacter
         </a>
     </section>
-@endsection
+
+</x-layout>

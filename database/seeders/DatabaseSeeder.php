@@ -18,21 +18,24 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Création des Utilisateurs Clés
         $admin = User::factory()->create([
-            'username' => 'admin',
-            'email' => 'admin@example.com',
+            'username' => 'Robert Manitou',
+            'email' => 'Robert.Manitou@domain.fr',
             'role' => 'admin',
+            'password' => Hash::make('GrosSecret25'),
         ]);
 
         $arranger = User::factory()->create([
-            'username' => 'mozart_reborn',
-            'email' => 'arranger@example.com',
+            'username' => 'Gerard Getta',
+            'email' => 'Gerard.Getta@domain.fr',
             'role' => 'arranger',
+            'password' => Hash::make('GrosSecret25'),
         ]);
 
         $pianist = User::factory()->create([
-            'username' => 'pianoplayer',
-            'email' => 'pianist@example.com',
+            'username' => 'Jean Lepetit',
+            'email' => 'Jean.Lepetit@domain.fr',
             'role' => 'user',
+            'password' => Hash::make('GrosSecret25'),
         ]);
 
         // Création de 10 autres utilisateurs aléatoires
