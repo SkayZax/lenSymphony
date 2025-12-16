@@ -38,11 +38,18 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
-    Route::get('/password/change', [AuthController::class, 'showChangePasswordForm'])
+    Route::get('/password/change', [ProfileController::class, 'showChangePasswordForm'])
         ->name('password.change');
 
-    Route::post('/password/change', [AuthController::class, 'changePassword'])
+    Route::post('/password/change', [ProfileController::class, 'changePassword'])
         ->name('password.change.update');
+
+    Route::get('/profile/delete', [ProfileController::class, 'confirmDelete'])
+        ->name('profile.delete.confirm');
+
+    Route::delete('/profile/delete', [ProfileController::class, 'delete'])
+        ->name('profile.delete');
+
 });
 
 

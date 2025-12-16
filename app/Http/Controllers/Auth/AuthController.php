@@ -206,29 +206,5 @@ class AuthController extends Controller
             ->with('status_type', 'success');
     }
 
-    public function showChangePasswordForm()
-    {
-        return view('auth.change-password');
-    }
-
-    public function changePassword(Request $request)
-    {
-        $request->validate([
-            'current_password' => ['required'],
-            'password' => ['required', 'confirmed', 'min:8'],
-        ]);
-
-        if (!Hash::check($request->current_password, auth()->user()->password)) {
-            return back()->withErrors([
-                'current_password' => 'Mot de passe actuel incorrect.',
-            ]);
-        }
-
-        auth()->user()->update([
-            'password' => Hash::make($request->password),
-        ]);
-
-        return back()->with('status', 'Mot de passe modifié avec succès.');
-    }
 
 }

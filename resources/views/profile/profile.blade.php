@@ -89,6 +89,24 @@
                         Enregistrer les modifications
                     </button>
                 </div>
+
+                {{-- Zone danger --}}
+                <div class="mt-12 bg-red-900/20 border border-red-700 rounded-2xl p-8">
+                    <h2 class="text-2xl font-bold text-red-400 mb-4">
+                        Zone dangereuse
+                    </h2>
+
+                    <p class="text-gray-300 mb-6">
+                        La suppression de votre compte est <strong>définitive</strong>.
+                        Toutes vos données seront supprimées.
+                    </p>
+
+                    <a href="{{ route('profile.delete.confirm') }}"
+                       class="inline-flex items-center px-6 py-3 rounded-lg font-bold
+                        bg-red-600 hover:bg-red-700 text-white transition">
+                        Supprimer mon profil
+                    </a>
+                </div>
             </form>
         </div>
 
