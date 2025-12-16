@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -52,8 +53,13 @@ class ProfileController extends Controller
      */
     public function show()
     {
-        $user = Auth::user();
-        return view('profile.profile', compact('user'));
+        $user = auth()->user();
+        $comments = $user->comments()->with('arrangement')->latest()->get();
+
+        return view('profile.profile', [
+            'user' => $user,
+            'comments' => $comments
+        ]);
     }
 
     /**
