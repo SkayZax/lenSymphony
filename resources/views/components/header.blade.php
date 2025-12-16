@@ -37,16 +37,6 @@
             {{-- ZONE DROITE --}}
             <div class="flex items-center gap-6">
                 @auth
-                    {{-- DASHBOARDS SELON RÔLE --}}
-                    @if(Auth::user()->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}"
-                           class="text-indigo-400 hover:text-indigo-300 font-semibold">Admin</a>
-                    @endif
-                    @if(Auth::user()->role === 'arrangeur')
-                        <a href="{{ route('arrangeur.dashboard') }}"
-                           class="text-indigo-400 hover:text-indigo-300 font-semibold">Arrangeur</a>
-                    @endif
-
                     {{-- PROFIL --}}
                     <a href="{{ route('profile') }}"
                        class="flex items-center gap-2 text-gray-300 hover:text-white transition">

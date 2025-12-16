@@ -30,7 +30,7 @@ class Arrangement extends Model
 
     public function tracks()
     {
-        return $this->hasMany(Track::class);
+        return $this->belongsToMany(Instrument::class, 'tracks')->withPivot('track_name');
     }
 
     public function votes()

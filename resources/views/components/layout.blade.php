@@ -16,15 +16,13 @@
 
 {{-- ALERT BOX --}}
 @if(session('status'))
-    @php
-        $type = session('status_type', 'success');
-        $styles = [
-            'success' => 'bg-green-50 text-green-800 border-green-400',
-            'error'   => 'bg-red-50 text-red-800 border-red-400',
-            'warning' => 'bg-yellow-50 text-yellow-800 border-yellow-400',
-        ];
-    @endphp
-    <div class="max-w-3xl mx-auto mt-4 px-6 py-4 rounded-lg shadow-sm border-l-4 {{ $styles[$type] ?? $styles['success'] }}">
+    <div class="max-w-3xl mx-auto mt-4 px-6 py-4 rounded-lg shadow-sm border-l-4
+        @switch(session('status_type', 'success'))
+            @case('success') bg-green-50 text-green-800 border-green-400 @break
+            @case('error') bg-red-50 text-red-800 border-red-400 @break
+            @case('warning') bg-yellow-50 text-yellow-800 border-yellow-400 @break
+            @default bg-green-50 text-green-800 border-green-400
+        @endswitch">
         {{ session('status') }}
     </div>
 @endif
