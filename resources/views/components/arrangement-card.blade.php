@@ -36,7 +36,6 @@
         @endif
     </div>
 
-    {{-- Contenu --}}
     <div class="p-5 flex flex-col flex-grow">
         <h3 class="text-xl font-bold text-white mb-1 line-clamp-1" title="{{ $arrangement['nom'] }}">
             {{ $arrangement['nom'] }}
@@ -51,7 +50,6 @@
             </p>
         </div>
 
-        {{-- Stats --}}
         <div class="flex items-center gap-4 text-xs text-gray-500 font-medium mb-6 pt-4 border-t border-gray-700 mt-auto">
             <span class="flex items-center gap-1">
                 <svg class="w-4 h-4 text-pink-500" fill="currentColor" viewBox="0 0 20 20"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v7.333l-2 2z"/></svg>
@@ -80,19 +78,16 @@
                 {{-- Bouton VOIR --}}
                 <div class="flex gap-2">
                     @auth
-                        {{-- ⬇️ C'EST ICI QUE LE LIEN A ÉTÉ MODIFIÉ ⬇️ --}}
                         <a href="{{ route('arrangements.show', $arrangement['id']) }}" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-semibold transition">
                             Voir / Écouter
                         </a>
                     @else
-                        {{-- Visiteur : Redirection vers Login --}}
                         <a href="{{ route('login') }}" class="flex-1 text-center bg-gray-700 text-gray-300 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">
                             Se connecter pour voir
                         </a>
                     @endauth
                 </div>
 
-                {{-- Boutons ADMIN / ARRANGEUR --}}
                 @if($canManage && $hasId)
                     <div class="flex gap-2 pt-2 border-t border-gray-700/50 mt-2">
                         @if($role === 'admin')

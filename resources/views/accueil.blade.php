@@ -12,7 +12,6 @@
                 <a href="/partitions" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                     Découvrir les partitions
                 </a>
-
             </div>
         @else
             <div class="flex justify-center gap-4 flex-wrap">
@@ -21,12 +20,6 @@
                 </a>
 
 
-
-                @if(in_array(auth()->user()->role, ['admin', 'arrangeur'], true))
-                    <a href="/partitions/create" class="bg-gray-700 text-gray-200 border border-gray-600 px-8 py-3 rounded-xl font-bold hover:bg-gray-600 transition shadow-sm">
-                        Nouvelle partition
-                    </a>
-                @endif
             </div>
         @endguest
     </section>
@@ -63,6 +56,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             @foreach($arrangements as $arrangement)
                 <x-arrangement-card :arrangement="[
+                    'id' => $arrangement->id,
+                    'user_id' => $arrangement->user_id,
                     'nom' => $arrangement->title,
                     'partition' => $arrangement->partition?->title ?? 'Partition inconnue',
                     'arranger' => $arrangement->user?->username ?? 'Anonyme',
@@ -70,7 +65,8 @@
                     'dislikes_count' => $arrangement->votes()->where('value', -1)->count(),
                     'comments_count' => $arrangement->comments()->count(),
                     'note_moyenne' => $arrangement->votes()->avg('note') ?? 0,
-                    'fichier_audio' => $arrangement->file_audio ? true : false
+                    'fichier_audio' => $arrangement->file_audio ? true : false,
+                    'is_recent' => $arrangement->created_at->diffInDays(now()) <= 7
                 ]" />
             @endforeach
         </div>
