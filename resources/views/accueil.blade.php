@@ -1,8 +1,4 @@
-@extends('layout.app')
-
-@section('title', 'Accueil')
-
-@section('content')
+<x-layout title="Accueil">
     <section class="text-center py-20 bg-gray-800 border border-gray-700 rounded-3xl mb-16 px-4 shadow-lg">
         <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
             Bienvenue sur <span class="text-indigo-500">LenSymphony</span>
@@ -62,4 +58,4 @@
             @endforeach
         </div>
     </section>
-@endsection
+</x-layout>
