@@ -37,7 +37,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
 
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::get('/password/change', [AuthController::class, 'showChangePasswordForm'])
+        ->name('password.change');
+
+    Route::post('/password/change', [AuthController::class, 'changePassword'])
+        ->name('password.change.update');
 });
+
+
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
 
     // Dashboard admin
@@ -57,6 +65,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::put('/arrangements/{arrangement}', [ArrangementController::class, 'update'])->name('arrangements.update');
     Route::delete('/arrangements/{arrangement}', [ArrangementController::class, 'destroy'])->name('arrangements.destroy');
 });
+
+
 Route::middleware(['auth', 'role:arrangeur'])->prefix('arrangeur')->name('arrangeur.')->group(function () {
 
     // Tableau de bord arrangeur

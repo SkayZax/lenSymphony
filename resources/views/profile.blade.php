@@ -78,7 +78,8 @@
                 {{-- Mot de passe (Placeholder) --}}
                 <div>
                     <h3 class="text-sm font-medium text-gray-300 mb-2">Mot de passe</h3>
-                    <a href="{{ route('password.request') }}" class="text-indigo-400 hover:text-indigo-300 transition text-sm">
+                    <a href="{{ route('password.change') }}"
+                       class="text-indigo-400 hover:text-indigo-300 transition text-sm">
                         Changer mon mot de passe
                     </a>
                 </div>
