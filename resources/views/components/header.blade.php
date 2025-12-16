@@ -38,11 +38,19 @@
                     <li><a href="/login" class="px-5 py-2 rounded-lg border border-indigo-500 text-indigo-400 font-semibold hover:bg-indigo-600 hover:text-white transition">Connexion</a></li>
                     <li><a href="/register" class="px-5 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition shadow-md">S'inscrire</a></li>
                 @else
-                    <img src="{{ asset('storage/' . (Auth::user()->avatar ?? 'avatars/default_1.png')) }}" alt="Avatar" class="w-12 h-12 rounded-full">
-                    <li><a href="{{ route('profile') }}" class="font-medium text-gray-300 hover:text-white">Mon Profil</a></li>
+                    <a href="{{ route('profile') }}" class="font-medium text-gray-300 hover:text-white">
+                    @php
+                    $avatarPath = Auth::user()->avatar;
 
-                    @if(true)
-                        <li><a href="/partitions/create" class="px-4 py-2 rounded-lg border border-indigo-500 text-indigo-400 text-sm font-semibold hover:bg-gray-800 transition">Nouvelle Partition</a></li>
+                    $hasValidAvatar = $avatarPath && file_exists(public_path('storage/' . $avatarPath));
+                    @endphp
+                    @if($hasValidAvatar)
+                    <img src="{{ asset('storage/' . (Auth::user()->avatar ?? 'avatars/default_1.png')) }}"  class="w-12 h-12 rounded-full" alt="Avatar utilisateur">
+
+                    @else
+                        <img src="{{ asset('images/utilisateur_par_defaut.png') }}"  class="w-10 h-10 rounded-full" alt="Avatar utilisateur">
+
+                    </a>
                     @endif
 
                     <li>
@@ -53,7 +61,7 @@
                             </button>
                         </form>
                     </li>
-                @endguest
+                    @endguest
             </ul>
         </nav>
     </div>
