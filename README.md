@@ -14,6 +14,14 @@
 
 ---
 
+> ⚠️ **Avertissement : projet incomplet**
+>
+> Nous nous excusons, mais le projet **LenSymphony-Web** n’est pas encore entièrement terminé en raison de retards.  
+> De plus, le serveur GitLab a corrompu une partie des commits le lundi matin, ce qui nous a fait perdre un peu de temps.  
+> Cette expérience nous a permis de mieux nous organiser afin d’éviter ce type de problème à l’avenir.
+
+---
+
 ## URL des Jalons
 
 | N° | URL                                                                                |
