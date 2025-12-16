@@ -116,3 +116,26 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
+
+Route::get('/partitions/create', function () {
+    return view('partitions.create');
+});
+Route::get('/partitions/show', function () {
+    return view('partitions.show');
+});
+
+Route::get('/partitions/update', function () {
+    $fakePartition = new Partition([
+        'title' => 'Symphonie No. 9 (Ode à la Joie)',
+        'composer' => 'Ludwig van Beethoven',
+        'genre' => 'Classique',
+        'description' => "Ceci est une description de test.",
+        // Note: l'ID et les dates ne sont pas remplis par fill(), on les force si besoin
+    ]);
+
+    // On force l'ID manuellement pour le formulaire (action="/partitions/1")
+    $fakePartition->id = 1;
+    $fakePartition->image = null;
+    $fakePartition->file_path = 'partitions/fake.musicxml';
+    return view('partitions.update', ['partition' => $fakePartition]);
+});
